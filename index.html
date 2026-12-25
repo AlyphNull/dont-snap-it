@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Don't snap it</title>
+<meta name="claude:search" content="A vertical drain-unclogging game built for streaming live. The player swipes up to pull a long, slimy clog out of a drain without snapping it, while viewers comment 1, 2 or 3 to guess what is on the end from clues tangled in the hair. Cartoon pink bathroom, yellow rubber glove, gross-out ASMR sound. Similar in spirit to pimple popping games and push-your-luck depth games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Pull an endless, slimy clog out of a drain without snapping it, while chat guesses what's on the end.">
+<meta property="og:title" content="Don’t snap it">
+<meta property="og:description" content="Something is stuck down there. Pull it out without snapping it.">
+<meta property="og:url" content="https://alyphnull.github.io/dont-snap-it/">
+<meta property="og:image" content="https://alyphnull.github.io/dont-snap-it/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Titan+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" aria-label="A clogged drain. Swipe up to pull, side to side to wiggle."></canvas>
+
+  <div id="top">
+    <div id="depth"><b id="metres">0.0</b><span>m pulled</span></div>
+    <div id="vs"><span>Me <b id="hs">0</b></span><span>Chat <b id="cs">0</b></span></div>
+  </div>
+
+  <section id="title">
+    <h1>Don’t<br>snap it</h1>
+    <p>Something is stuck down there.</p>
+  </section>
+
+  <section id="ask" hidden>
+    <h2 id="q">Chat, what’s on the end? Type 1, 2 or 3</h2>
+    <div id="cards"></div>
+    <div id="clues" aria-live="polite"></div>
+  </section>
+
+  <p id="call" role="status"></p>
+
+  <section id="end" hidden>
+    <h2 id="endT"></h2>
+    <p id="endP"></p>
+    <div id="shelf"></div>
+  </section>
+  <div id="go" hidden><button id="reveal">Show what it was</button><button id="next">Next drain</button></div>
+
+  <nav id="host">
+    <button id="soap"><b>Soap</b><span id="soapL">1,000 likes</span></button>
+    <button id="wake"><b>Wake it up</b><span id="wakeL">Chat dares me</span></button>
+    <button id="cog" aria-label="Settings"><svg viewBox="-12 -12 24 24" width="24" aria-hidden="true"><path d="M-9-5H9M-9 5H9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="4" cy="-5" r="3.4" fill="currentColor"/><circle cx="-4" cy="5" r="3.4" fill="currentColor"/></svg></button>
+  </nav>
+
+  <div id="mock" hidden aria-hidden="true"><i>TikTok header</i><i>Comments land here</i><i>Gifts and likes</i></div>
+
+  <dialog id="set">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label class="row">Sound <input type="checkbox" id="sound" checked></label>
+      <label class="row">Preview TikTok’s overlay <input type="checkbox" id="safe"></label>
+      <label>Chat earns soap for <input type="text" id="soapT" maxlength="18"></label>
+      <label>Chat wakes it up for <input type="text" id="wakeT" maxlength="18"></label>
+      <p>Longest run: <b id="best">0.0 m</b></p>
+      <button type="button" id="zero">Reset the Me and Chat score</button>
+      <button value="ok" id="done">Back to the drain</button>
+    </form>
+  </dialog>
+</main>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
